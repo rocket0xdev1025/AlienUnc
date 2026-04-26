@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alien Unc</title>
+    <link rel="icon" type="image/x-icon" href="logo1.jpg" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Orbitron", sans-serif;
+        background: #050510;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* BACKGROUND */
+      body::before {
+        content: "";
+        position: fixed;
+        width: 200%;
+        height: 200%;
+        background: url("https://www.transparenttextures.com/patterns/stardust.png");
+        animation: moveStars 60s linear infinite;
+        z-index: -1;
+      }
+      @keyframes moveStars {
+        from {
+          transform: translate(0, 0);
+        }
+        to {
+          transform: translate(-500px, -500px);
+        }
+      }
+
+      /* NAV */
+      /* NAV BASE */
+      nav {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 25px;
+        backdrop-filter: blur(12px);
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+      }
+
+      /* LOGO */
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+      }
+      .nav-logo img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+
+      /* LINKS */
+      .nav-links {
+        display: flex;
+        gap: 25px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #fff;
+      }
+
+      /* HAMBURGER */
+      .hamburger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background: #050510;
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+          padding: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: 0.4s ease;
+        }
+
+        .nav-links.active {
+          max-height: 300px;
+          padding: 20px 0;
+        }
+
+        .hamburger {
+          display: block;
+        }
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 80px;
+        background: linear-gradient(90deg, #00ff88, #00d4ff, #ff00cc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: glow 2s infinite alternate;
+      }
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #00ff88;
+        }
+        to {
+          text-shadow: 0 0 30px #ff00cc;
+        }
+      }
+      .hero p {
+        opacity: 0.8;
+        margin-top: 10px;
+      }
+
+      .hero-logo {
+        width: 220px;
+        max-width: 65vw;
+        margin-bottom: 25px;
+        position: relative;
+        animation: zeroGravity 8s ease-in-out infinite,
+          slowSpin 20s linear infinite;
+        filter: drop-shadow(0 0 30px rgba(0, 255, 136, 0.7));
+      }
+
+      @keyframes slowSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ZERO GRAVITY MOTION */
+      @keyframes zeroGravity {
+        0% {
+          transform: translate(0px, 0px) rotate(0deg) scale(1);
+        }
+        25% {
+          transform: translate(10px, -15px) rotate(3deg) scale(1.03);
+        }
+        50% {
+          transform: translate(-8px, -25px) rotate(-3deg) scale(1.05);
+        }
+        75% {
+          transform: translate(-12px, -10px) rotate(2deg) scale(1.02);
+        }
+        100% {
+          transform: translate(0px, 0px) rotate(0deg) scale(1);
+        }
+      }
+
+      .btn {
+        margin-top: 25px;
+        padding: 14px 40px;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #00ff88, #00d4ff);
+        text-decoration: none;
+        color: #000;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #00ff88;
+      }
+
+      /* FLOATING ASTEROIDS */
+      .asteroid {
+        position: absolute;
+        width: 60px;
+        animation: float 10s infinite linear;
+        opacity: 0.6;
+      }
+      @keyframes float {
+        from {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        to {
+          transform: translateY(-100vh) rotate(360deg);
+        }
+      }
+
+      /* SECTION */
+      .section {
+        padding: 120px 20px;
+        text-align: center;
+      }
+      .section h2 {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      /* MEMES */
+      .meme-wrapper {
+        overflow: hidden;
+      }
+      .memes {
+        display: flex;
+        gap: 20px;
+        animation: scroll 25s linear infinite;
+      }
+      .memes img {
+        width: 250px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+      .memes img:hover {
+        transform: scale(1.1);
+      }
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* CHART */
+      .chart-box {
+        max-width: 500px;
+        margin: auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 40px rgba(0, 255, 136, 0.2);
+      }
+
+      /* HOW TO BUY */
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+      .step {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 15px;
+        width: 220px;
+        transition: 0.3s;
+      }
+      .step:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 20px #00ff88;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 60px 20px;
+        background: #020208;
+        text-align: center;
+      }
+      footer h3 {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+      footer p {
+        opacity: 0.6;
+        max-width: 600px;
+        margin: auto;
+      }
+
+      .socials a {
+        margin: 10px;
+        display: inline-block;
+        color: #00ff88;
+        text-decoration: none;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 45px;
+        }
+        .memes img {
+          width: 180px;
+        }
+      }
+
+      .contract-box {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px 15px;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 14px;
+      }
+
+      .contract-box span {
+        opacity: 0.8;
+        word-break: break-all;
+      }
+
+      .contract-box button {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #00ff88;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .contract-box button:hover {
+        transform: scale(1.05);
+      }
+
+      /* COPIED STATE */
+      .contract-box.copied {
+        border-color: #00ff88;
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+      }
+
+      .loader-bar {
+        width: 200px;
+        height: 4px;
+        background: #111;
+        margin-top: 15px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .loader-fill {
+        height: 100%;
+        width: 0;
+        background: #00ff88;
+        animation: loadBar 2s ease forwards;
+      }
+      @keyframes loadBar {
+        to {
+          width: 100%;
+        }
+      }
+
+      /* LOADER */
+      #loader {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: #050510;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s;
+      }
+
+      .loader-logo {
+        width: 120px;
+        animation: loaderFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px #00ff88);
+      }
+
+      #loader p {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.7;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* ANIMATIONS */
+      @keyframes loaderFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.4;
+        }
+      }
+
+      /* HIDE STATE */
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="loader">
+      <img src="logo.png" class="loader-logo" />
+      <p>Alien Unc is entering space...</p>
+    </div>
+
+    <!-- FLOATING ASTEROIDS -->
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/616/616490.png"
+      class="asteroid"
+      style="left: 10%"
+    />
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/616/616490.png"
+      class="asteroid"
+      style="left: 70%; animation-delay: 3s"
+    />
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/616/616490.png"
+      class="asteroid"
+      style="left: 40%; animation-delay: 6s"
+    />
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <img src="logo.png" alt="logo" />
+        <span>$ALIENUNC</span>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#memes">Memes</a>
+        <a href="#chart">Chart</a>
+        <a href="#buy">Buy</a>
+      </div>
+
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <img src="/logo.png" class="hero-logo" />
+      <h1>Alien Unc</h1>
+      <p>
+        Alien Unc hurtles through the void zero gravity, maximum chaos, and meme
+        energy so explosive it bends the market itself.
+      </p>
+      <div class="contract-box">
+        <span id="contractText"
+          >7v35FrtBYabanZu18tXnmmbatiLkHsCQCkb9L3J7pump</span
+        >
+        <button onclick="copyContract()">COPY</button>
+      </div>
+      <a
+        href="https://pump.fun/coin/7v35FrtBYabanZu18tXnmmbatiLkHsCQCkb9L3J7pump"
+        class="btn"
+        >BUY NOW</a
+      >
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>ABOUT</h2>
+      <p>Asteroid Shiba was the first Shiba in space.</p>
+      <br />
+      <p>Out there, he met $ALIENUNC, a cosmic unc who became his friend.</p>
+      <br />
+      <p>Together, they float through space, exploring the unknown.</p>
+    </section>
+
+    <!-- MEMES -->
+    <section id="memes" class="section">
+      <h2>MEME GALLERY</h2>
+
+      <div class="meme-wrapper">
+        <div class="memes">
+          <img src="meme1.png" />
+          <img src="meme2.png" />
+          <img src="meme3.png" />
+          <img src="logo1.jpg" />
+
+          <!-- duplicate for infinite scroll -->
+          <img src="meme1.png" />
+          <img src="meme2.png" />
+          <img src="meme3.png" />
+          <img src="logo1.jpg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CHART -->
+    <section id="chart" class="section">
+      <h2>LIVE CHART</h2>
+      <div class="chart-box">
+        <iframe
+          src="https://dexscreener.com/solana/7v35FrtBYabanZu18tXnmmbatiLkHsCQCkb9L3J7pump"
+          width="100%"
+          height="320"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section id="buy" class="section">
+      <h2>HOW TO BUY</h2>
+      <div class="steps">
+        <div class="step">1. Install Phantom Wallet</div>
+        <div class="step">2. Buy SOL</div>
+        <div class="step">3. Open Pumpfun</div>
+        <div class="step">4. Swap to $ALIENUNC</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <h3>Alien Unc</h3>
+      <p>
+        This is a meme coin with no intrinsic value. Prices are volatile. You
+        may lose everything.
+      </p>
+
+      <div class="socials">
+        <a href="https://x.com/alienuncsol">Twitter</a>
+        <a href="https://t.me/alienuncsol">Telegram</a>
+        <a
+          href="https://dexscreener.com/solana/7v35FrtBYabanZu18tXnmmbatiLkHsCQCkb9L3J7pump"
+          >Dexscreener</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+      }
+    </script>
+
+    <script>
+      function copyContract() {
+        const text = document.getElementById("contractText").innerText;
+
+        // fallback method (works everywhere)
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        // visual feedback
+        const box = document.querySelector(".contract-box");
+        const button = box.querySelector("button");
+
+        box.classList.add("copied");
+        button.innerText = "COPIED";
+
+        setTimeout(() => {
+          box.classList.remove("copied");
+          button.innerText = "COPY";
+        }, 1200);
+      }
+    </script>
+
+    <script>
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+
+        setTimeout(() => {
+          loader.classList.add("hidden");
+        }, 800); // adjust timing if needed
+      });
+    </script>
+  </body>
+</html>
